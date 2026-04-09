@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vote — Male</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: rgba(255, 255, 255, 0.92);
+        --ink2: rgba(255, 255, 255, 0.72);
+        --line: rgba(255, 255, 255, 0.14);
+        --line2: rgba(255, 255, 255, 0.22);
+      }
+
+      body {
+        background:
+          radial-gradient(900px 600px at 18% 10%, rgba(35, 59, 255, 0.22) 0%, rgba(35, 59, 255, 0) 62%),
+          radial-gradient(900px 600px at 84% 18%, rgba(16, 185, 129, 0.18) 0%, rgba(16, 185, 129, 0) 60%),
+          radial-gradient(1100px 700px at 50% 100%, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0) 66%),
+          linear-gradient(180deg, #0b1020 0%, #0a1733 48%, #120a24 100%);
+        min-height: 100vh;
+      }
+
+      .shell {
+        max-width: 1100px;
+      }
+
+      .panel {
+        border-radius: 22px;
+        background: linear-gradient(180deg, rgba(17, 24, 39, 0.62) 0%, rgba(15, 23, 42, 0.50) 100%);
+        border: 1px solid var(--line);
+        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(10px);
+      }
+
+      .subtitle {
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink2);
+        font-weight: 700;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      @media (max-width: 991.98px) {
+        .grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .pick {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.06);
+        transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+        cursor: pointer;
+      }
+
+      .pick:hover {
+        transform: translateY(-2px);
+        border-color: rgba(255, 255, 255, 0.18);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+      }
+
+      .pick img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .badge-num {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        padding: 0.3rem 0.55rem;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: rgba(255, 255, 255, 0.92);
+        font-weight: 700;
+        font-size: 0.85rem;
+      }
+
+      .selected {
+        outline: 3px solid rgba(212, 175, 55, 0.75);
+        outline-offset: -3px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: flex-end;
+        margin-top: 1rem;
+      }
+    </style>
+
+    <script src="assets/nominees.js"></script>
+    <script src="assets/vote-lib.js"></script>
+  </head>
+
+  <body>
+    <main class="container py-4 py-md-5 shell text-white">
+      <div class="panel p-4 p-md-5">
+        <div class="subtitle mb-2">Annual Grand Meeting</div>
+        <h1 class="h4 fw-bold mb-1">Vote — Male</h1>
+        <div class="text-white-50 mb-4">Pick exactly one nominee.</div>
+
+        <div id="grid" class="grid" aria-label="Male nominees"></div>
+
+        <div class="actions">
+          <button id="btnNext" class="btn btn-light fw-bold px-4" type="button">Next</button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      plan3GetOrCreateDeviceId();
+
+      if (plan3IsSubmitted()) {
+        window.location.href = "thanks.html";
+      }
+
+      const nominees = window.PLAN3_NOMINEES?.male ?? [];
+      const grid = document.getElementById("grid");
+      const btnNext = document.getElementById("btnNext");
+
+      let selectedId = plan3GetPick("male") || "";
+
+      function render() {
+        grid.innerHTML = "";
+        nominees.forEach((n, idx) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "pick text-start p-0 border-0";
+          card.dataset.id = n.id;
+          card.setAttribute("aria-label", `Select nominee ${idx + 1}`);
+
+          if (n.id === selectedId) card.classList.add("selected");
+
+          card.innerHTML = `
+            <span class="badge-num">${idx + 1}</span>
+            <img src="${n.photo}" alt="Nominee ${idx + 1}" loading="lazy" />
+          `;
+
+          card.addEventListener("click", () => {
+            selectedId = n.id;
+            plan3SetPick("male", selectedId);
+            render();
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      btnNext.addEventListener("click", () => {
+        if (!selectedId) {
+          alert("Please select a nominee to continue.");
+          return;
+        }
+        window.location.href = "vote-female.html";
+      });
+
+      render();
+    </script>
+  </body>
+</html>
+

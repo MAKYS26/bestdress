@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thank you</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      body {
+        background:
+          radial-gradient(900px 600px at 18% 10%, rgba(35, 59, 255, 0.22) 0%, rgba(35, 59, 255, 0) 62%),
+          radial-gradient(900px 600px at 84% 18%, rgba(16, 185, 129, 0.18) 0%, rgba(16, 185, 129, 0) 60%),
+          radial-gradient(1100px 700px at 50% 100%, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0) 66%),
+          linear-gradient(180deg, #0b1020 0%, #0a1733 48%, #120a24 100%);
+        min-height: 100vh;
+      }
+
+      .shell {
+        max-width: 720px;
+      }
+
+      .panel {
+        border-radius: 22px;
+        background: linear-gradient(180deg, rgba(17, 24, 39, 0.62) 0%, rgba(15, 23, 42, 0.50) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(10px);
+      }
+    </style>
+
+    <script src="assets/vote-lib.js"></script>
+  </head>
+
+  <body>
+    <main class="container py-5 shell text-white">
+      <div class="panel p-4 p-md-5 text-center">
+        <div class="text-white-50 mb-2">Annual Grand Meeting</div>
+        <h1 class="h3 fw-bold mb-2">Thank you</h1>
+        <div class="text-white-50 mb-4">Your vote has been recorded.</div>
+
+        <a class="btn btn-outline-light fw-bold" href="index.html">Return</a>
+      </div>
+    </main>
+  </body>
+</html>
+
